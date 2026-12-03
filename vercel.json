@@ -633,16 +633,5 @@
       "destination": "/topics",
       "permanent": true
     }
-  ],
-  "headers": [
-    {
-      "source": "/assets/transfer/(.*)",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://tochibi.ac.jp"
-        }
-      ]
-    }
   ]
 }
