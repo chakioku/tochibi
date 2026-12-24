@@ -51,30 +51,50 @@ body{width:1600px;height:900px;overflow:hidden;background:var(--paper);font-fami
 .L .s1{left:700px;top:0;width:230px;height:560px;background:var(--rose-soft);clip-path:polygon(50% 0,100% 0,50% 100%,0 100%)}
 .L .s2{left:640px;top:560px;width:200px;height:340px;background:var(--blue-soft);clip-path:polygon(50% 0,100% 0,50% 100%,0 100%);opacity:.8}
 .L .school{right:64px}
+
+/* ---------- SP 1100x1430（?sp を付けると縦長版） ---------- */
+body.sp{width:1100px;height:1430px}
+.sp .pa{left:0!important;top:0;width:1100px!important;height:440px!important;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)!important}
+.sp .pb{left:0!important;top:1070px;width:1100px!important;height:360px!important;clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)!important}
+.sp .s1{left:0!important;top:380px!important;width:1100px!important;height:760px!important;clip-path:none!important;opacity:1!important;background:linear-gradient(170deg,var(--paper) 56%,var(--blue-soft) 56%)!important}
+.sp.L .s1{background:linear-gradient(170deg,var(--paper) 56%,var(--rose-soft) 56%)!important}
+.sp .s2{display:none}
+.sp .copy{left:0!important;right:auto!important;width:1100px!important;top:755px;transform:translateY(-50%)}
+.sp .lead{font-size:54px}
+.sp .big{margin-top:18px}
+.sp .ribbon{font-size:50px;margin-top:36px}
+.sp .lbl{font-size:64px;left:44px!important;top:300px!important}
+.sp .school{display:none}
+.sp .badge{left:800px!important;top:1010px!important;width:260px;height:260px}
+.sp.single .pa{height:760px!important;clip-path:polygon(0 0,100% 0,100% 90%,0 100%)!important}
+.sp.single .s1{top:700px!important;height:730px!important}
+.sp.single .copy{top:1090px}
+.sp.single .lbl{top:600px!important}
 </style>
 </head>
 <body>
 <script>
 const A='../../assets/tochibi/', S='../oc-banner/src/';
 const B={
- entry:{side:'R',lead:['入学をお考えの方へ'],big:['WEB','ENTRY'],size:176,rib:'WEBエントリー・<b>出願</b>はこちら',
+ entry:{sp:184,side:'R',lead:['入学をお考えの方へ'],big:['WEB','ENTRY'],size:176,rib:'WEBエントリー・<b>出願</b>はこちら',
    a:[A+'hero-parents-students.webp','50% 30%','t-rose'],b:[A+'card-admissions.webp','50% 40%','t-blue'],lbl:['Entry',1380,440]},
- campus:{side:'L',lead:['毎日通いたくなる、','栃美のキャンパス。'],big:['CAMPUS'],size:168,rib:'<b>キャンパス</b>紹介',
+ campus:{sp:196,side:'L',lead:['毎日通いたくなる、','栃美のキャンパス。'],big:['CAMPUS'],size:168,rib:'<b>キャンパス</b>紹介',
    a:[A+'kv-main.webp','60% 40%','t-blue'],b:[A+'life/map-station.webp','50% 45%','t-sand'],lbl:['Campus',40,440]},
- contest:{side:'R',lead:['磨いた技術で、','全国に挑む。'],big:['CONTEST'],size:150,rib:'<b>コンテスト・大会</b>で腕を磨く',
+ contest:{sp:176,side:'R',lead:['磨いた技術で、','全国に挑む。'],big:['CONTEST'],size:150,rib:'<b>コンテスト・大会</b>で腕を磨く',
    a:[A+'life/ev-award.webp','50% 30%','t-sand'],b:[A+'life/ev-compe.webp','40% 35%','t-rose'],lbl:['Challenge',1300,440]},
- graduates:{side:'L',lead:['サロンの現場で、','輝く先輩たち。'],big:['GRADUATES'],size:116,single:true,rib:'<b>活躍する</b>卒業生',
+ graduates:{sp:136,side:'L',lead:['サロンの現場で、','輝く先輩たち。'],big:['GRADUATES'],size:116,single:true,rib:'<b>活躍する</b>卒業生',
    a:[A+'feature-career.webp','60% 25%','t-sand'],b:[S+'wd_5D5A0876.jpg','50% 22%','t-blue'],lbl:['Pro',40,440]},
- career:{side:'R',lead:['ヘアも、メイクも、ネイルも。'],big:['TOTAL','BEAUTY'],size:160,rib:'トータルビューティーで<b>就職支援</b>',
+ career:{sp:176,side:'R',lead:['ヘアも、メイクも、ネイルも。'],big:['TOTAL','BEAUTY'],size:160,rib:'トータルビューティーで<b>就職支援</b>',
    a:[S+'nail_5D5A1746.jpg','45% 28%','t-rose'],b:[S+'color_5D5A1988.jpg','50% 22%','t-blue'],lbl:['Career',1400,440],
    badge:{x:1320,y:560,small:'希望就職率',num:'100',unit:'%',note:'※2026年3月卒業生実績'}},
- housing:{side:'L',lead:['はじめての一人暮らしも、','安心して。'],big:['HOUSING'],size:150,rib:'<b>住まい</b>サポート',
+ housing:{sp:176,side:'L',lead:['はじめての一人暮らしも、','安心して。'],big:['HOUSING'],size:150,rib:'<b>住まい</b>サポート',
    a:[A+'life/hub-map.webp','50% 50%','t-blue'],b:[A+'life/map-station.webp','50% 45%','t-sand'],lbl:['New Life',40,440]},
- ocentry:{side:'R',lead:['まずは、体験しに','来てください。'],big:['OC','ENTRY!'],size:176,rib:'オープンキャンパスに<b>申し込む</b>',
+ ocentry:{sp:184,side:'R',lead:['まずは、体験しに','来てください。'],big:['OC','ENTRY!'],size:176,rib:'オープンキャンパスに<b>申し込む</b>',
    a:[S+'arrange_5D5A1752.jpg','50% 20%','t-blue'],b:[S+'akutsu_5D5A1007.jpg','30% 22%','t-sand'],lbl:['Join us!',1330,440]},
 };
 const id=new URLSearchParams(location.search).get('id')||'entry', d=B[id];
-document.body.className=d.side+(d.single?' single':'');
+const SP=location.search.includes('sp');
+document.body.className=d.side+(d.single?' single':'')+(SP?' sp':'');
 const col=['c1','c2','c3'];let k=0;
 const big=d.big.map(w=>[...w].map(ch=>`<i class="${col[(k++)%3]}">${ch}</i>`).join('')).join('<br>');
 document.body.insertAdjacentHTML('beforeend',`
@@ -85,7 +105,7 @@ document.body.insertAdjacentHTML('beforeend',`
 ${d.badge?`<div class="badge" style="left:${d.badge.x}px;top:${d.badge.y}px"><small>${d.badge.small}</small><strong>${d.badge.num}<span>${d.badge.unit}</span></strong><em>${d.badge.note}</em></div>`:''}
 <div class="copy">
   <p class="lead">${d.lead.map(l=>`<span>${l}</span>`).join('<br>')}</p>
-  <p class="big" style="font-size:${d.size}px">${big}</p>
+  <p class="big" style="font-size:${SP?d.sp:d.size}px">${big}</p>
   <p class="ribbon">${d.rib}</p>
 </div>
 <p class="school">栃木県美容専門学校<b>TOCHIBI</b></p>`);
