@@ -2291,6 +2291,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       #tochibi-oc-wireframe .cl-reel-track img.cl-dup { display: none; }
       #tochibi-oc-wireframe .cl-check { display: none; }
     }
+    /* ===== KVスライダー（中央が大きく、左右が傾いて覗く） ===== */
+    #tochibi-oc-wireframe .kvx { --kvx-w: clamp(300px, 58vw, 860px); --kvx-gap: 22px; min-height: 0; padding: 30px 0 48px; }
+    #tochibi-oc-wireframe .kvx-stage { position: relative; height: calc(var(--kvx-w) * .5625 * 1.12 + 34px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    #tochibi-oc-wireframe .kvx-track { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+    #tochibi-oc-wireframe .kvx-slide {
+      position: absolute; top: 0; left: 50%; width: var(--kvx-w); margin-left: calc(var(--kvx-w) / -2);
+      aspect-ratio: 16 / 9; z-index: 1; opacity: 1;
+      transition: transform .9s ease, opacity .9s ease;
+      will-change: transform;
+    }
+    #tochibi-oc-wireframe .kvx-slide a { display: block; height: 100%; position: relative; overflow: hidden; border-radius: clamp(14px, 2.4vw, 32px); background: #fff; box-shadow: var(--to-shadow); cursor: grab; }
+    #tochibi-oc-wireframe .kvx-slide img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="0"]  { transform: none; z-index: 3; }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="-1"] { transform: translateX(calc(var(--kvx-w) * -.85 - var(--kvx-gap))) translateY(9%) rotate(-12deg) scale(.7); z-index: 2; }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="1"]  { transform: translateX(calc(var(--kvx-w) * .85 + var(--kvx-gap))) translateY(9%) rotate(12deg) scale(.7); z-index: 2; }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="-2"] { transform: translateX(calc(var(--kvx-w) * -1.55 - var(--kvx-gap) * 2)) translateY(9%) rotate(-12deg) scale(.7); }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="2"]  { transform: translateX(calc(var(--kvx-w) * 1.55 + var(--kvx-gap) * 2)) translateY(9%) rotate(12deg) scale(.7); }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="3"],
+    #tochibi-oc-wireframe .kvx-slide[data-pos="-3"] { transform: translateX(calc(var(--kvx-w) * 2.25 + var(--kvx-gap) * 3)) translateY(9%) rotate(12deg) scale(.7); opacity: 0; pointer-events: none; }
+    #tochibi-oc-wireframe .kvx-cap {
+      position: absolute; left: 0; bottom: 0; max-width: 88%;
+      background: #fff; color: var(--to-ink); padding: 12px 22px 12px 20px;
+      font-weight: 900; font-size: clamp(15px, 2vw, 28px); line-height: 1.3; letter-spacing: .02em;
+    }
+    #tochibi-oc-wireframe .kvx-cap small { display: block; color: var(--to-pink); font-size: clamp(10px, .95vw, 13px); letter-spacing: .16em; margin-bottom: 2px; }
+    #tochibi-oc-wireframe .kvx-dots { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px; z-index: 4; }
+    #tochibi-oc-wireframe .kvx-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: var(--to-line); cursor: pointer; transition: background .3s, transform .3s; }
+    #tochibi-oc-wireframe .kvx-dots button.is-on { background: var(--to-pink); transform: scale(1.35); }
+    #tochibi-oc-wireframe .kvx-info { max-width: 1180px; margin: 26px auto 0; padding: 0 34px; }
+    @media (min-width: 861px) {
+      #tochibi-oc-wireframe .kvx-info { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; align-items: center; }
+      #tochibi-oc-wireframe .kvx .hero-copy { position: static; width: auto; }
+      #tochibi-oc-wireframe .kvx .next-oc { position: static; }
+    }
+    @media (max-width: 860px) {
+      #tochibi-oc-wireframe .kvx { --kvx-w: 80vw; --kvx-gap: 10px; padding: 16px 0 24px; }
+      #tochibi-oc-wireframe .kvx-stage { height: calc(var(--kvx-w) * .5625 * 1.1 + 28px); }
+      #tochibi-oc-wireframe .kvx-info { margin: 18px 10px 0; padding: 0; background: #fff; box-shadow: var(--to-shadow); display: flex; flex-direction: column; }
+      #tochibi-oc-wireframe .kvx .next-oc { order: -1; }
+      #tochibi-oc-wireframe .kvx-cap { padding: 7px 12px 7px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #tochibi-oc-wireframe .kvx-slide { transition-duration: .01s; }
+    }
   </style>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.8" r="3.3"/><path d="M5.5 20.2c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/></symbol>
@@ -2337,15 +2381,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="reserve" href="https://r-shingaku.com/ce/form/3522/input">オープンキャンパス予約</a>
       </div>
     </header>
-    <section class="hero" id="home">
-      <div class="hero-frame">
-        <div class="hero-photo"></div>
-        <div class="hero-scrim"></div>
-        <div class="next-oc">
-          <small>NEXT OPEN CAMPUS</small>
-          <strong data-oc="date-md">&nbsp;</strong>
-          <span><span data-oc="title">オープンキャンパス</span><br><span data-oc="status">予約受付中</span></span>
-        </div>
+    <section class="hero kvx" id="home">
+      <div class="kvx-stage" role="region" aria-roledescription="カルーセル" aria-label="メインビジュアル">
+        <ul class="kvx-track">
+          <li class="kvx-slide" data-pos="0">
+            <a href="/opencampus"><img src="/assets/tochibi/kv-main.webp" alt="実習室で学ぶ栃美の学生たち" width="1672" height="941" draggable="false"><span class="kvx-cap"><small>OPEN CAMPUS</small>栃美で、美容の楽しさを体験。</span></a>
+          </li>
+          <li class="kvx-slide" data-pos="1">
+            <a href="/opencampus"><img src="/assets/tochibi/oc/oc-banner-pc.webp" alt="美容がもっと好きになる！オープンキャンパス" width="1600" height="860" draggable="false"></a>
+          </li>
+          <li class="kvx-slide" data-pos="2">
+            <a href="/curriculum"><img src="/assets/tochibi/card-curriculum.webp" alt="カットの実習をする学生" width="1000" height="667" draggable="false" loading="lazy"><span class="kvx-cap"><small>CURRICULUM</small>2年間で、プロの技術を。</span></a>
+          </li>
+          <li class="kvx-slide" data-pos="3">
+            <a href="/campuslife"><img src="/assets/tochibi/life/top-main.webp" alt="学校行事を楽しむ学生たち" width="1378" height="1033" draggable="false" loading="lazy"><span class="kvx-cap"><small>CAMPUS LIFE</small>仲間と過ごす、栃美の毎日。</span></a>
+          </li>
+          <li class="kvx-slide" data-pos="-2">
+            <a href="/shikaku"><img src="/assets/tochibi/feature-career.webp" alt="サロンで活躍する卒業生" width="1100" height="734" draggable="false" loading="lazy"><span class="kvx-cap"><small>CAREER</small>資格と就職を、しっかりサポート。</span></a>
+          </li>
+          <li class="kvx-slide" data-pos="-1">
+            <a href="/parents"><img src="/assets/tochibi/hero-parents-students.webp" alt="カラー実習をする学生" width="1378" height="919" draggable="false"><span class="kvx-cap"><small>FOR PARENTS</small>保護者の方へ</span></a>
+          </li>
+        </ul>
+        <div class="kvx-dots" aria-hidden="true"></div>
+      </div>
+      <div class="kvx-info">
         <div class="hero-copy">
           <span class="outline">OPEN CAMPUS</span>
           <h1>栃美で、<br>美容の楽しさを体験。</h1>
@@ -2356,7 +2416,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a class="btn light" data-oc-href="request" href="https://r-shingaku.com/ce/form/3028/input"><span>資料請求</span><span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="scroll">SCROLL</div>
+        <div class="next-oc">
+          <small>NEXT OPEN CAMPUS</small>
+          <strong data-oc="date-md">&nbsp;</strong>
+          <span><span data-oc="title">オープンキャンパス</span><br><span data-oc="status">予約受付中</span></span>
+        </div>
       </div>
     </section>
     <section class="assure" aria-label="オープンキャンパスの参加条件">
@@ -2671,5 +2735,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </div>
+  <script>
+  /* KVスライダー。2.5秒ごとに自動送り、ドラッグ／スワイプ・点・左右のスライドのクリックで移動 */
+  (function () {
+    var stage = document.querySelector('.kvx-stage');
+    if (!stage) return;
+    var slides = [].slice.call(stage.querySelectorAll('.kvx-slide'));
+    var n = slides.length, cur = 0, timer = null, INTERVAL = 2500;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dotsBox = stage.querySelector('.kvx-dots');
+    var dots = slides.map(function (_, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = -1;
+      b.addEventListener('click', function () { go(i); restart(); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function rel(i) { var d = ((i - cur) % n + n) % n; return d > n / 2 ? d - n : d; }
+    function render() {
+      slides.forEach(function (s, i) {
+        var p = rel(i), prev = parseInt(s.getAttribute('data-pos'), 10);
+        var a = s.querySelector('a');
+        if (Math.abs(p - prev) > 1) {            /* 端から端への回り込みは動かさず瞬時に移す */
+          s.style.transition = 'none';
+          s.setAttribute('data-pos', p);
+          void s.offsetWidth;
+          s.style.transition = '';
+        } else {
+          s.setAttribute('data-pos', p);
+        }
+        s.setAttribute('aria-hidden', p === 0 ? 'false' : 'true');
+        a.tabIndex = p === 0 ? 0 : -1;
+        dots[i].classList.toggle('is-on', p === 0);
+      });
+    }
+    function go(i) {
+      var target = ((i % n) + n) % n;
+      /* 2枚以上離れた先へは1枚ずつ進めて回り込みの飛びを防ぐ */
+      var step = rel(target) > 0 ? 1 : -1;
+      (function walk() {
+        if (cur === target) return;
+        cur = ((cur + step) % n + n) % n;
+        render();
+        if (cur !== target) setTimeout(walk, 140);
+      })();
+    }
+    function start() { if (!reduce && !timer) timer = setInterval(function () { go(cur + 1); }, INTERVAL); }
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() { stop(); start(); }
+
+    var x0 = null, moved = false;
+    stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; moved = false; });
+    window.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1)); restart(); }
+    });
+    window.addEventListener('pointercancel', function () { x0 = null; });
+    slides.forEach(function (s, i) {
+      s.querySelector('a').addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); moved = false; return; }
+        if (rel(i) !== 0) { e.preventDefault(); go(i); restart(); }   /* 左右のスライドはまず中央へ */
+      });
+    });
+    stage.addEventListener('focusin', stop);
+    stage.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    render();
+    start();
+  })();
+  </script>
 </body>
 </html>

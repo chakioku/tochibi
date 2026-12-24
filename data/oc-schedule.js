@@ -11,6 +11,9 @@
 
    2026-11-24: 年間スケジュール表のため、4/19・5/24・6/21・8/18（公式サイトの開催レポート）を過去分として追加。
 
+   2026-12-24: 公式サイト（tochibi.ac.jp）に掲載済みの 11/28・12/5・1/30・2/13・2/27 を追加。
+   3/13・3/27 は公式サイトでも2月に掲載する方針のため未掲載。時間は公式と同じ 10:00〜12:00 の仮置き。
+
    内容は公式サイトの「OPEN CAMPUS 2026」日程表
    （https://tochibi.ac.jp/opencampus/ の img_opcamp.png）に準拠しています。
    受付は9:30から、プログラムは10:00〜12:00頃です。
@@ -30,7 +33,7 @@
    note        … カードに出す補足。空でよい
    ============================================================= */
 window.TOCHIBI_OC = {
-  updated: "2026-10-21",
+  updated: "2026-12-24",
   reserveUrl: "https://r-shingaku.com/ce/form/3522/input",
   requestUrl: "https://r-shingaku.com/ce/form/3028/input",
   contactUrl: "https://tochibi.ac.jp/contact/",
@@ -42,7 +45,7 @@ window.TOCHIBI_OC = {
     tel: "028-651-5210"
   },
   /* 年間スケジュール表で「日程調整中」と出す月（YYYY-MM） */
-  undecided: ["2027-02"],
+  undecided: [],
   events: [
     {
       date: "2026-04-19", type: "体験入学", title: "ヘアアレンジ・メイク",
@@ -93,6 +96,20 @@ window.TOCHIBI_OC = {
       note: "限定予約制のプレミアムレセプションです。体験内容は決まりしだいお知らせします"
     },
     {
+      date: "2026-11-28", type: "体験入学", title: "ワインディング＆カット",
+      start: "10:00", end: "12:00",
+      tags: ["open-campus", "tochibi", "hair"],
+      reserveUrl: null, status: "closed",
+      note: ""
+    },
+    {
+      date: "2026-12-05", type: "体験入学", title: "ワインディング＆ネイル",
+      start: "10:00", end: "12:00",
+      tags: ["open-campus", "tochibi", "hair", "nail"],
+      reserveUrl: null, status: "closed",
+      note: ""
+    },
+    {
       date: "2026-12-13", type: "プレミアムレセプション", title: "クリスマス レジン",
       start: "10:00", end: "12:00",
       tags: ["open-campus", "tochibi", "nail"],
@@ -105,6 +122,27 @@ window.TOCHIBI_OC = {
       tags: ["open-campus", "tochibi", "hair"],
       reserveUrl: null, status: "open",
       note: "ヘアエクステとカットを体験してみよう。限定予約制です"
+    },
+    {
+      date: "2027-01-30", type: "体験入学", title: "オープンキャンパス",
+      start: "10:00", end: "12:00",
+      tags: ["open-campus", "tochibi"],
+      reserveUrl: null, status: "open",
+      note: "体験内容は決まりしだいお知らせします"
+    },
+    {
+      date: "2027-02-13", type: "体験入学", title: "オープンキャンパス",
+      start: "10:00", end: "12:00",
+      tags: ["open-campus", "tochibi"],
+      reserveUrl: null, status: "open",
+      note: "体験内容は決まりしだいお知らせします"
+    },
+    {
+      date: "2027-02-27", type: "体験入学", title: "オープンキャンパス",
+      start: "10:00", end: "12:00",
+      tags: ["open-campus", "tochibi"],
+      reserveUrl: null, status: "open",
+      note: "体験内容は決まりしだいお知らせします"
     },
     {
       date: "2027-03-06", type: "プレミアムレセプション", title: "カトリーナメイク講座",

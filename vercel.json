@@ -4,6 +4,11 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/kv-test",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/opencampusmoushikomi",
       "destination": "/opencampus",
       "permanent": true
