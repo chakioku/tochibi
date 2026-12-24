@@ -2309,7 +2309,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #tochibi-oc-wireframe .kvx-slide[data-pos="-2"] { transform: translateX(calc(var(--kvx-w) * -1.55 - var(--kvx-gap) * 2)) translateY(9%) rotate(-12deg) scale(.7); }
     #tochibi-oc-wireframe .kvx-slide[data-pos="2"]  { transform: translateX(calc(var(--kvx-w) * 1.55 + var(--kvx-gap) * 2)) translateY(9%) rotate(12deg) scale(.7); }
     #tochibi-oc-wireframe .kvx-slide[data-pos="3"],
-    #tochibi-oc-wireframe .kvx-slide[data-pos="-3"] { transform: translateX(calc(var(--kvx-w) * 2.25 + var(--kvx-gap) * 3)) translateY(9%) rotate(12deg) scale(.7); opacity: 0; pointer-events: none; }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="4"] { transform: translateX(calc(var(--kvx-w) * 2.25 + var(--kvx-gap) * 3)) translateY(9%) rotate(12deg) scale(.7); opacity: 0; pointer-events: none; }
+    #tochibi-oc-wireframe .kvx-slide[data-pos="-3"],
+    #tochibi-oc-wireframe .kvx-slide[data-pos="-4"] { transform: translateX(calc(var(--kvx-w) * -2.25 - var(--kvx-gap) * 3)) translateY(9%) rotate(-12deg) scale(.7); opacity: 0; pointer-events: none; }
     #tochibi-oc-wireframe .kvx-cap {
       position: absolute; left: 0; bottom: 0; max-width: 88%;
       background: #fff; color: var(--to-ink); padding: 12px 22px 12px 20px;
@@ -2385,22 +2387,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="kvx-stage" role="region" aria-roledescription="カルーセル" aria-label="メインビジュアル">
         <ul class="kvx-track">
           <li class="kvx-slide" data-pos="0">
-            <a href="/opencampus"><img src="/assets/tochibi/kv-main.webp" alt="実習室で学ぶ栃美の学生たち" width="1672" height="941" draggable="false"><span class="kvx-cap"><small>OPEN CAMPUS</small>栃美で、美容の楽しさを体験。</span></a>
-          </li>
-          <li class="kvx-slide" data-pos="1">
             <a href="/opencampus"><img src="/assets/tochibi/oc/oc-banner-pc.webp" alt="美容がもっと好きになる！オープンキャンパス" width="1600" height="860" draggable="false"></a>
           </li>
+          <li class="kvx-slide" data-pos="1">
+            <a href="/admissions"><img src="/assets/tochibi/card-admissions.webp" alt="説明を聞く学生たち" width="1000" height="667" draggable="false"><span class="kvx-cap"><small>ENTRY</small>WEBエントリー・出願はこちら</span></a>
+          </li>
           <li class="kvx-slide" data-pos="2">
-            <a href="/curriculum"><img src="/assets/tochibi/card-curriculum.webp" alt="カットの実習をする学生" width="1000" height="667" draggable="false" loading="lazy"><span class="kvx-cap"><small>CURRICULUM</small>2年間で、プロの技術を。</span></a>
+            <a href="/campuslife/campus-map"><img src="/assets/tochibi/life/map-station.webp" alt="JR宇都宮駅" width="1102" height="800" draggable="false" loading="lazy"><span class="kvx-cap"><small>CAMPUS</small>キャンパス紹介</span></a>
           </li>
           <li class="kvx-slide" data-pos="3">
-            <a href="/campuslife"><img src="/assets/tochibi/life/top-main.webp" alt="学校行事を楽しむ学生たち" width="1378" height="1033" draggable="false" loading="lazy"><span class="kvx-cap"><small>CAMPUS LIFE</small>仲間と過ごす、栃美の毎日。</span></a>
+            <a href="/campuslife/schedule"><img src="/assets/tochibi/life/ev-award.webp" alt="賞状とトロフィーを手にする学生" width="900" height="549" draggable="false" loading="lazy"><span class="kvx-cap"><small>CONTEST</small>コンテスト・大会で腕を磨く</span></a>
+          </li>
+          <li class="kvx-slide" data-pos="4">
+            <a href="/shikaku#salons"><img src="/assets/tochibi/feature-career.webp" alt="サロンで活躍する卒業生" width="1100" height="734" draggable="false" loading="lazy"><span class="kvx-cap"><small>GRADUATES</small>活躍する卒業生</span></a>
+          </li>
+          <li class="kvx-slide" data-pos="-3">
+            <a href="/shikaku"><img src="/assets/tochibi/life/ev-compe.webp" alt="アップスタイルの実習をする学生" width="1102" height="735" draggable="false" loading="lazy"><span class="kvx-cap"><small>CAREER</small>トータルビューティーで就職支援</span></a>
           </li>
           <li class="kvx-slide" data-pos="-2">
-            <a href="/shikaku"><img src="/assets/tochibi/feature-career.webp" alt="サロンで活躍する卒業生" width="1100" height="734" draggable="false" loading="lazy"><span class="kvx-cap"><small>CAREER</small>資格と就職を、しっかりサポート。</span></a>
+            <a href="/parents#housing"><img src="/assets/tochibi/life/hub-map.webp" alt="宇都宮ライトレールと駅前の風景" width="965" height="643" draggable="false" loading="lazy"><span class="kvx-cap"><small>HOUSING</small>住まいサポート</span></a>
           </li>
           <li class="kvx-slide" data-pos="-1">
-            <a href="/parents"><img src="/assets/tochibi/hero-parents-students.webp" alt="カラー実習をする学生" width="1378" height="919" draggable="false"><span class="kvx-cap"><small>FOR PARENTS</small>保護者の方へ</span></a>
+            <a href="https://r-shingaku.com/ce/form/3522/input" data-oc-href="reserve"><img src="/assets/tochibi/kv-main.webp" alt="実習室で学ぶ栃美の学生たち" width="1672" height="941" draggable="false"><span class="kvx-cap"><small>OC ENTRY</small>オープンキャンパスに申し込む</span></a>
           </li>
         </ul>
         <div class="kvx-dots" aria-hidden="true"></div>
