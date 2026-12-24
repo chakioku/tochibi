@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- トップKVスライダー用バナーの原稿。?id=entry などで1枚ずつ表示し、render.js で 1600x900 の画像に書き出す。
+     色・書体・斜めの写真パネルは OCバナー（design/oc-banner）と同じ系統。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Caveat:wght@700&family=Zen+Kaku+Gothic+New:wght@700;900&display=block" rel="stylesheet">
+<style>
+:root{--rose:#c9768c;--rose-soft:#f3e3e6;--blue:#5b84ad;--blue-soft:#e3ebf3;--navy:#26364f;--sand:#e9dcc9;--paper:#fbf8f4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;background:var(--paper);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;position:relative}
+.ph{position:absolute;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(.98)}
+.ph::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.3}
+.t-rose::after{background:var(--rose)}.t-blue::after{background:var(--blue)}.t-sand::after{background:var(--sand)}
+.stripe{position:absolute}
+.lbl{position:absolute;font-family:Caveat,cursive;color:#fff;font-size:58px;transform:rotate(-8deg);text-shadow:0 2px 8px rgba(38,54,79,.45);z-index:3}
+.copy{position:absolute;z-index:4;text-align:center;top:50%;transform:translateY(-52%)}
+.lead{display:inline-block;font-weight:900;color:var(--navy);font-size:46px;line-height:1.3;transform:rotate(-6deg);letter-spacing:.04em}
+.lead span{background:linear-gradient(transparent 68%,var(--rose-soft) 68%)}
+.big{font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;line-height:.88;letter-spacing:-.01em;transform:rotate(-6deg);margin-top:14px}
+.big i{font-style:inherit}
+.c1{color:var(--rose)}.c2{color:var(--blue)}.c3{color:var(--navy)}
+.ribbon{display:inline-block;margin-top:34px;background:var(--navy);color:#fff;font-weight:900;font-size:44px;padding:.3em 1.1em .36em;transform:rotate(-6deg);clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);letter-spacing:.05em;white-space:nowrap}
+.ribbon b{color:#f2c3cf}
+.badge{position:absolute;z-index:5;width:250px;height:250px;border-radius:50%;background:var(--rose);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 10px 28px rgba(38,54,79,.22);font-weight:900;line-height:1.1}
+.badge small{font-size:26px;letter-spacing:.06em}
+.badge strong{font-family:Montserrat,sans-serif;font-style:italic;font-size:104px;line-height:.95}
+.badge strong span{font-size:54px}
+.badge em{font-style:normal;font-size:15px;font-weight:700;opacity:.95;margin-top:2px}
+.school{position:absolute;z-index:4;bottom:30px;font-weight:900;color:var(--navy);font-size:24px;letter-spacing:.14em}
+.school b{font-family:Montserrat,sans-serif;font-style:italic;color:var(--rose);margin-left:.6em;letter-spacing:.04em}
+
+/* 写真を右に置く型 */
+.R .copy{left:40px;width:800px}
+.R .pa{left:800px;top:0;width:800px;height:540px;clip-path:polygon(15% 0,100% 0,100% 100%,2% 100%)}
+.R .pb{left:740px;top:552px;width:860px;height:348px;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.R .s1{left:690px;top:0;width:230px;height:560px;background:var(--blue-soft);clip-path:polygon(50% 0,100% 0,50% 100%,0 100%);opacity:.8}
+.R .s2{left:640px;top:560px;width:200px;height:340px;background:var(--rose-soft);clip-path:polygon(50% 0,100% 0,50% 100%,0 100%)}
+.R .school{left:64px}
+/* 写真1枚だけの型 */
+.single .pb{display:none}
+.single .pa{height:900px!important}
+.single.L .pa{clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.single .s1{height:900px!important}.single .s2{display:none}
+/* 写真を左に置く型 */
+.L .copy{right:30px;width:800px}
+.L .pa{left:0;top:0;width:800px;height:540px;clip-path:polygon(0 0,100% 0,87% 100%,0 100%)}
+.L .pb{left:0;top:552px;width:740px;height:348px;clip-path:polygon(0 0,95% 0,86% 100%,0 100%)}
+.L .s1{left:700px;top:0;width:230px;height:560px;background:var(--rose-soft);clip-path:polygon(50% 0,100% 0,50% 100%,0 100%)}
+.L .s2{left:640px;top:560px;width:200px;height:340px;background:var(--blue-soft);clip-path:polygon(50% 0,100% 0,50% 100%,0 100%);opacity:.8}
+.L .school{right:64px}
+</style>
+</head>
+<body>
+<script>
+const A='../../assets/tochibi/', S='../oc-banner/src/';
+const B={
+ entry:{side:'R',lead:['入学をお考えの方へ'],big:['WEB','ENTRY'],size:176,rib:'WEBエントリー・<b>出願</b>はこちら',
+   a:[A+'hero-parents-students.webp','50% 30%','t-rose'],b:[A+'card-admissions.webp','50% 40%','t-blue'],lbl:['Entry',1380,440]},
+ campus:{side:'L',lead:['毎日通いたくなる、','栃美のキャンパス。'],big:['CAMPUS'],size:168,rib:'<b>キャンパス</b>紹介',
+   a:[A+'kv-main.webp','60% 40%','t-blue'],b:[A+'life/map-station.webp','50% 45%','t-sand'],lbl:['Campus',40,440]},
+ contest:{side:'R',lead:['磨いた技術で、','全国に挑む。'],big:['CONTEST'],size:150,rib:'<b>コンテスト・大会</b>で腕を磨く',
+   a:[A+'life/ev-award.webp','50% 30%','t-sand'],b:[A+'life/ev-compe.webp','40% 35%','t-rose'],lbl:['Challenge',1300,440]},
+ graduates:{side:'L',lead:['サロンの現場で、','輝く先輩たち。'],big:['GRADUATES'],size:116,single:true,rib:'<b>活躍する</b>卒業生',
+   a:[A+'feature-career.webp','60% 25%','t-sand'],b:[S+'wd_5D5A0876.jpg','50% 22%','t-blue'],lbl:['Pro',40,440]},
+ career:{side:'R',lead:['ヘアも、メイクも、ネイルも。'],big:['TOTAL','BEAUTY'],size:160,rib:'トータルビューティーで<b>就職支援</b>',
+   a:[S+'nail_5D5A1746.jpg','45% 28%','t-rose'],b:[S+'color_5D5A1988.jpg','50% 22%','t-blue'],lbl:['Career',1400,440],
+   badge:{x:1320,y:560,small:'希望就職率',num:'100',unit:'%',note:'※2026年3月卒業生実績'}},
+ housing:{side:'L',lead:['はじめての一人暮らしも、','安心して。'],big:['HOUSING'],size:150,rib:'<b>住まい</b>サポート',
+   a:[A+'life/hub-map.webp','50% 50%','t-blue'],b:[A+'life/map-station.webp','50% 45%','t-sand'],lbl:['New Life',40,440]},
+ ocentry:{side:'R',lead:['まずは、体験しに','来てください。'],big:['OC','ENTRY!'],size:176,rib:'オープンキャンパスに<b>申し込む</b>',
+   a:[S+'arrange_5D5A1752.jpg','50% 20%','t-blue'],b:[S+'akutsu_5D5A1007.jpg','30% 22%','t-sand'],lbl:['Join us!',1330,440]},
+};
+const id=new URLSearchParams(location.search).get('id')||'entry', d=B[id];
+document.body.className=d.side+(d.single?' single':'');
+const col=['c1','c2','c3'];let k=0;
+const big=d.big.map(w=>[...w].map(ch=>`<i class="${col[(k++)%3]}">${ch}</i>`).join('')).join('<br>');
+document.body.insertAdjacentHTML('beforeend',`
+<div class="stripe s1"></div><div class="stripe s2"></div>
+<div class="ph pa ${d.a[2]}"><img src="${d.a[0]}" style="object-position:${d.a[1]}"></div>
+<div class="ph pb ${d.b[2]}"><img src="${d.b[0]}" style="object-position:${d.b[1]}"></div>
+<span class="lbl" style="left:${d.lbl[1]}px;top:${d.lbl[2]}px">${d.lbl[0]}</span>
+${d.badge?`<div class="badge" style="left:${d.badge.x}px;top:${d.badge.y}px"><small>${d.badge.small}</small><strong>${d.badge.num}<span>${d.badge.unit}</span></strong><em>${d.badge.note}</em></div>`:''}
+<div class="copy">
+  <p class="lead">${d.lead.map(l=>`<span>${l}</span>`).join('<br>')}</p>
+  <p class="big" style="font-size:${d.size}px">${big}</p>
+  <p class="ribbon">${d.rib}</p>
+</div>
+<p class="school">栃木県美容専門学校<b>TOCHIBI</b></p>`);
+window.BANNER_IDS=Object.keys(B);
+</script>
+</body>
+</html>
